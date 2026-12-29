@@ -1,0 +1,430 @@
+/* Sheno FC — Players Category (Profiles + FC Build Cards) & Matchday Hub */
+
+.pl-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pl-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #fff;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.12s;
+}
+
+.pl-tab img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pl-tab strong {
+  display: block;
+  font: 800 22px 'Saira Condensed', sans-serif;
+  line-height: 1;
+}
+
+.pl-tab small {
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.pl-tab.on {
+  border-color: var(--blue);
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.25), var(--card));
+}
+
+.pl-tab.on img {
+  border-color: var(--blue);
+}
+
+/* Profile Hero Split: Big Photo + FC Build Card */
+.pl-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.pl-portrait-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(0, 0, 0, 0.72), var(--card));
+  border: 1px solid var(--border);
+  border-bottom: 4px solid var(--blue);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pl-portrait-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pl-portrait-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 16px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88) 60%);
+}
+
+.pl-portrait-overlay .pl-num {
+  font: 800 56px 'Saira Condensed', sans-serif;
+  color: var(--blue);
+  line-height: 0.9;
+  margin-right: 10px;
+}
+
+.pl-portrait-overlay h2 {
+  display: inline;
+  font-size: clamp(36px, 7vw, 52px);
+  margin: 0;
+}
+
+.pl-portrait-overlay p {
+  margin: 4px 0 0;
+  color: #d7e8ea;
+  font-weight: 600;
+}
+
+/* EA FC / Ultimate Team Build Card */
+.fc-card {
+  position: relative;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 18px 20px;
+  border-radius: 16px 16px 34px 34px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 18%, var(--fc-glow, #1677ff66), transparent 62%),
+    linear-gradient(155deg, var(--fc-top, #102a43), var(--fc-mid, #061826) 55%, var(--fc-bot, #0b192c));
+  border: 2px solid var(--fc-accent, #5ea0ff);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.08);
+  font-family: 'Saira Condensed', sans-serif;
+}
+
+.fc-card.kik {
+  --fc-glow: rgba(139, 92, 246, 0.45);
+  --fc-accent: #a78bfa;
+  --fc-top: #1f1442;
+  --fc-mid: #0a1428;
+  --fc-bot: #151030;
+}
+
+.fc-card.mood {
+  --fc-glow: rgba(24, 196, 106, 0.42);
+  --fc-accent: #4ade80;
+  --fc-top: #092c24;
+  --fc-mid: #05161c;
+  --fc-bot: #0b241d;
+}
+
+.fc-card.fir {
+  --fc-glow: rgba(245, 166, 35, 0.42);
+  --fc-accent: #fbbf24;
+  --fc-top: #2f2008;
+  --fc-mid: #0e1621;
+  --fc-bot: #231807;
+}
+
+.fc-top {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.fc-meta {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.fc-ovr {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--fc-accent);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.fc-pos {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.fc-crest {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  margin: 8px auto 0;
+  display: block;
+  border: 1.5px solid var(--fc-accent);
+}
+
+.fc-photo-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.fc-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.fc-name {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 10px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--fc-accent);
+}
+
+.fc-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+  padding: 0 6px;
+  margin-bottom: 12px;
+}
+
+.fc-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.fc-stat-row b {
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.fc-stat-row span {
+  color: #cbd5e1;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.fc-stars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 10px;
+  text-align: center;
+}
+
+.fc-star-box small {
+  display: block;
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+
+.fc-star-box b {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #fbbf24;
+}
+
+.fc-foot-note {
+  text-align: center;
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  color: var(--mute);
+  margin: 8px 0 0;
+}
+
+/* Highlights & Best Kit strip */
+.pl-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.pl-best-kit {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pl-best-kit img {
+  width: 72px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pl-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pl-kit-tile {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-bottom: 3px solid var(--blue);
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pl-kit-tile.active {
+  border-color: #fff;
+}
+
+.pl-kit-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pl-kit-tile span {
+  display: block;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pl-kit-tile small {
+  display: block;
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* Matchday Hub */
+.md-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.md-pitch {
+  position: relative;
+  background: linear-gradient(180deg, #0b4a3e, #07332c);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  height: 220px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.md-pitch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.md-pitch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.md-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+}
+
+.md-node img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #fff;
+  display: block;
+  margin: 0 auto 2px;
+}
+
+.md-node span {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-chem-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 780px) {
+  .pl-hero,
+  .pl-highlights,
+  .md-grid {
+    grid-template-columns: 1fr;
+  }
+  .pl-tab {
+    flex-direction: column;
+    text-align: center;
+    padding: 8px 6px;
+  }
+  .pl-tab img {
+    width: 42px;
+    height: 42px;
+  }
+}
