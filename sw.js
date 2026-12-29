@@ -1,5 +1,5 @@
 /* Sheno FC — Service Worker for Offline & Add-to-Home-Screen Support */
-const CACHE = 'sheno-fc-v2';
+const CACHE = 'sheno-fc-v3';
 const CORE = [
   './',
   './index.html',
@@ -17,6 +17,11 @@ const CORE = [
   './js/players.js',
   './js/matchday.js',
   './js/owner.js',
+  './js/experience.js',
+  './js/audio.js',
+  './js/coach-ai.js',
+  './js/major-upgrades.js',
+  './css/experience.css',
   './js/init.js',
   './img/badge.jpg'
 ];
