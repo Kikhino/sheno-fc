@@ -1,0 +1,28 @@
+/* Sheno FC — Cinematic motion layer */
+:root { --sheno-motion: cubic-bezier(.2,.75,.25,1); }
+#app { transform-origin: 50% 12%; }
+#app.sheno-entering { animation: sheno-page-in .48s var(--sheno-motion) both; }
+#app.sheno-entering > * { animation: sheno-content-in .55s var(--sheno-motion) both; }
+#app.sheno-entering > *:nth-child(2) { animation-delay: .035s; }
+#app.sheno-entering > *:nth-child(3) { animation-delay: .07s; }
+#app.sheno-entering > *:nth-child(4) { animation-delay: .105s; }
+#app.sheno-entering > *:nth-child(5) { animation-delay: .14s; }
+#app .card, #app .panel, #app .team, #app .save, #app .stats > * {
+  transition: transform .28s var(--sheno-motion), border-color .28s ease, box-shadow .28s ease, background-color .28s ease;
+}
+#app .card:hover, #app .panel:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 12px 32px #0005, 0 0 0 1px var(--blue-glow); }
+#app .sheno-reveal { opacity: 0; transform: translateY(14px) scale(.99); }
+#app .sheno-reveal.sheno-visible { opacity: 1; transform: translateY(0) scale(1); }
+#app button { transition: transform .16s ease, filter .16s ease, box-shadow .16s ease; }
+#app button:active { transform: scale(.97); }
+#sheno-progress { position: fixed; inset: 0 auto auto 0; width: 100%; height: 3px; z-index: 1000; pointer-events: none; background: transparent; }
+#sheno-progress > span { display:block; height:100%; width:0; background: linear-gradient(90deg, #18c46a, #1677ff, #8b5cf6); box-shadow: 0 0 12px #1677ff99; }
+.sheno-route-label { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; background: #041316dd; color: #d9f7ff; font: 700 11px 'Barlow',sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transform: translateY(6px); pointer-events:none; transition: .25s ease; }
+.sheno-route-label.on { opacity: 1; transform: translateY(0); }
+@keyframes sheno-page-in { from { opacity:.5; filter:blur(3px); } to { opacity:1; filter:blur(0); } }
+@keyframes sheno-content-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (hover:hover) { #app .card:hover img, #app .team:hover img { transform:scale(1.025); } }
+@media (prefers-reduced-motion:reduce) {
+  #app.sheno-entering, #app.sheno-entering > *, #app .sheno-reveal { animation:none!important; opacity:1!important; transform:none!important; filter:none!important; }
+  #app .card, #app .panel, #app button, #sheno-progress, .sheno-route-label { transition:none!important; }
+}
